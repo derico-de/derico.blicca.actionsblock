@@ -214,6 +214,17 @@ pnpm typecheck
 uv run --extra test pytest
 ```
 
+The browser test starts its own Plone, with the add-on installed in the Aurora
+editor's test site, and drives it with Chrome or Chromium; it never talks to a
+running instance. It checks that the editor registers the Actions block, lists
+it and saves one. It needs `pnpm` for the browser driver.
+
+```bash
+uv run --frozen --extra test invoke e2e
+```
+
+The output goes to `var/test-logs/e2e-<time>.log`.
+
 `test/seam-lockstep.test.ts` checks that the property table in this README
 matches the stylesheet literally, so keep the two in step.
 
