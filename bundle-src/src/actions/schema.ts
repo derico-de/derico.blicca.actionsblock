@@ -10,11 +10,9 @@
  *    its fieldset or React reuses one field's DOM node for another. The only
  *    conditional field here is the background, and it is last.
  *
- * The category is a `select` in BOTH hosts by declaring `widget:
- * 'actions_select'`: `getWidgetByName` outranks `getWidgetByChoices` in
- * `Field.tsx`, and the `choices` lane is registered by the Blicca wrapper
- * only — a field leaning on `choices` alone would degrade to a single-line
- * text input in Aurora proper.
+ * The category is the same select in every host by declaring `widget:
+ * 'actions_select'`, which outranks `choices` in `Field.tsx`. Before cmsui
+ * 1.0.0-alpha.15 only the Blicca editor registered a `choices` widget.
  */
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 

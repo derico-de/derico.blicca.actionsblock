@@ -41,7 +41,7 @@ filesystem it cannot lock — use `pnpm install --store-dir /dev/shm/pnpm-store`
 - `src/actions/ActionsEdit.tsx` — the view plus the notices.
 - `src/actions/schema.ts` — the sidebar form.
 - `src/widgets/` — `actions_select`, the namespaced select the category
-  field names so it is a select in both hosts (`choices` is Blicca-only).
+  field names, so both hosts render the same select.
 - `src/styles.css` — the one stylesheet, scope-wrapped by the build.
 
 `vite.config.ts` and `build-plugins/scope-wrap.ts` are the canonical block

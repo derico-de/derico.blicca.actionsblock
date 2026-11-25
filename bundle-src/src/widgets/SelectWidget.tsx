@@ -1,17 +1,14 @@
 /**
  * `actions_select` — a `<select>` over a schema property's `choices`.
  *
- * `Field.tsx` does have a choices lane (`getWidgetByChoices` →
- * `config.widgets.choices`), but **only the Blicca wrapper registers that
- * slot**; upstream leaves it empty, so a actions field relying on `choices`
- * alone would render a select in `@@aurora-edit` and a bare text input in
- * Aurora proper — the exact silent degradation ticket 02 asked this package
- * to design against. Declaring `widget: 'actions_select'` sidesteps it:
- * `getWidgetByName` sits *above* `getWidgetByChoices` in the resolution
- * chain, so the same field resolves to this widget in both hosts.
+ * cmsui registers a `choices` widget of its own since 1.0.0-alpha.15; before
+ * that only the Blicca editor did, and a field with `choices` alone was a text
+ * input in Aurora proper. Declaring `widget: 'actions_select'` gives the field
+ * this widget in every host, because `Field.tsx` looks at `widget` before
+ * `choices`.
  *
- * `BliccaChoicesWidget` is the reference implementation and this is its
- * shape, with three deliberate changes:
+ * It follows the editor's former `BliccaChoicesWidget`, with three
+ * deliberate changes:
  *
  *   1. The label is associated for real. The reference uses
  *      `htmlFor={props.id}`, and the block sidebar never passes `id` — see
