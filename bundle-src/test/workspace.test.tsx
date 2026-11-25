@@ -31,10 +31,13 @@ describe('install()', () => {
     install(upstream);
     expect(upstream.getWidget('actions_select')).toBe(ACTIONS_WIDGETS.actions_select);
     expect(Object.keys(ACTIONS_WIDGETS)).toEqual(['actions_select']);
-    // The generic keys stay unclaimed: claiming one would change every other
-    // block's fields in the host.
+  });
+
+  it('leaves the host’s generic widgets alone', () => {
+    // Claiming one would change every other block's fields in the host.
     for (const key of ['select', 'textarea']) {
-      expect(upstream.getWidget(key)).toBeUndefined();
+      expect(upstream.getWidget(key)).toBeDefined();
+      expect(upstream.getWidget(key)).not.toBe(ACTIONS_WIDGETS.actions_select);
     }
   });
 });
@@ -62,8 +65,14 @@ describe('the blocksConfig entry', () => {
 });
 
 describe('the upstream registry fixture', () => {
-  it('registers no `choices` widget — it is Blicca-only', () => {
-    expect(BLICCA_ONLY_REGISTRATIONS.widgetKeys).toEqual(['choices']);
-    expect(choicesWidgetOf(upstream)).toBeUndefined();
+  it('registers a `choices` widget, which `getWidget` cannot see', () => {
+    expect(choicesWidgetOf(upstream)).toBeDefined();
+    expect(upstream.getWidget('choices')).toBeUndefined();
+  });
+
+  it('registers no `backgroundColor` style field', () => {
+    for (const name of BLICCA_ONLY_REGISTRATIONS.styleFieldDefinitions) {
+      expect(upstream.getUtility({ type: 'styleFieldDefinition', name }).method).toBeUndefined();
+    }
   });
 });

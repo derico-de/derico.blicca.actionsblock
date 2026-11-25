@@ -2,6 +2,10 @@
 
 ## 1.0.0a7 (unreleased)
 
+- Develop and test against the `@plone/*` packages the editor ships
+  (`@plone/cmsui` 1.0.0-alpha.15).
+- A test fails when a component uses an editor utility class that is in none
+  of those packages, since the editor's sheet then lacks it.
 - Add a self-contained browser test: `invoke e2e` starts its own Plone through
   a plone.app.testing layer and checks the Actions block in the Aurora editor.
   Python 3.10 is no longer supported, as `plone.blicca.auroraeditor` already

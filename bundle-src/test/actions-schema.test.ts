@@ -25,8 +25,8 @@ describe('what the sidebar offers', () => {
   });
 
   it('offers the category as a select in BOTH hosts', () => {
-    // `widget` outranks `choices` in Field.tsx, and only Blicca registers a
-    // `choices` widget — a bare `choices` would be a text input in Aurora.
+    // `widget` outranks `choices` in Field.tsx, so the category renders with
+    // our select whichever `choices` widget the host registers.
     const category = schema.properties.category;
     expect(category.widget).toBe('actions_select');
     expect(category.choices).toEqual(CATEGORIES.map(([id, label]) => [id, label]));
