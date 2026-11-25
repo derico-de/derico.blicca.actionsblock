@@ -95,3 +95,7 @@ blobs/
 *.log
 .DS_Store
 Thumbs.db
+
+# Browser tests
+e2e/node_modules/
+var/
