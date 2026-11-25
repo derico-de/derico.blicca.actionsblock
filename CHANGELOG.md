@@ -2,7 +2,10 @@
 
 ## 1.0.0a7 (unreleased)
 
-
+- Add a self-contained browser test: `invoke e2e` starts its own Plone through
+  a plone.app.testing layer and checks the Actions block in the Aurora editor.
+  Python 3.10 is no longer supported, as `plone.blicca.auroraeditor` already
+  required 3.11.
 - Keep compiled CSS and JavaScript out of Git diffs; the generated files
   remain tracked and ship with the package.
 
