@@ -31,7 +31,7 @@ entirely. Narrower registrations do not fail loudly on those — the transformer
 simply never runs and the block draws its empty root, on every page of the
 site. The ``block_type`` gate is what keeps this from touching anything else.
 
-plone.restapi's ``NestedBlocksVisitor`` recurses into the somersault value
+plone.restapi's ``NestedBlocksVisitor`` recurses into the Plate region value
 tree, so an actions block nested in a Plate tree is transformed too, on
 restapi GET and on classic rendering alike.
 
