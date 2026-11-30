@@ -3,7 +3,7 @@
 ## 1.0.0a7 (unreleased)
 
 - Develop and test against the `@plone/*` packages the editor ships
-  (`@plone/cmsui` 1.0.0-alpha.15).
+  (`@plone/cmsui` 1.0.0-alpha.19).
 - A test fails when a component uses an editor utility class that is in none
   of those packages, since the editor's sheet then lacks it.
 - Add a self-contained browser test: `invoke e2e` starts its own Plone through
