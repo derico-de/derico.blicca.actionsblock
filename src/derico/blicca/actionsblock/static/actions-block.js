@@ -185,14 +185,8 @@ function backgroundField(data) {
     blockType: ACTIONS_BLOCK_TYPE,
     fieldName: BACKGROUND_FIELD_NAME
   });
-  const choices = definitions.filter((definition) => typeof definition?.name === "string").map((definition) => [definition.name, definition.label || definition.name]);
-  if (!choices.length) return null;
-  return {
-    title: "Background",
-    choices,
-    ...choices.some(([name]) => name === "none") ? { default: "none" } : {},
-    styleField: true
-  };
+  if (!definitions.length) return null;
+  return { title: "Background", styleField: true };
 }
 function ActionsSchema({
   formData = {}

@@ -54,7 +54,7 @@ class ActionsBlockView(BaseBlockView):
         """``.actions-block`` plus the effective category, emitted always.
 
         The block owns its root; ``block block-actions has--block-width--<w>``
-        and any ``has--backgroundColor--`` are the host wrapper's stamp,
+        and any ``data-style-background-color`` are the host wrapper's stamp,
         applied outside this markup by the Plate renderer's ``_block_attrs``.
         """
         return f"actions-block has--category--{self.category}"

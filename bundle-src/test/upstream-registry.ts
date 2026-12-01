@@ -4,7 +4,7 @@
  * Ticket 02 established that Blicca is upstream **plus deltas**, and that
  * the deltas are the risk this block carries. The delta that remains is
  * `backgroundColor`'s `styleFieldDefinition`, which only the Blicca wrapper
- * registers. `choices`, `textarea` and `select` were Blicca-only until
+ * registers, one utility per entry of its `block_style_fields` record. `choices`, `textarea` and `select` were Blicca-only until
  * `@plone/cmsui` 1.0.0-alpha.15 registered them upstream.
  *
  * ## This used to be a transcription. Ticket 15 replaced it with the real thing.

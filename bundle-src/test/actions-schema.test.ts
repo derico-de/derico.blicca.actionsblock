@@ -11,6 +11,13 @@ import { installUpstreamRegistry } from './upstream-registry';
 
 installUpstreamRegistry(config as any);
 
+const registerBackgrounds = (definitions: unknown[]) =>
+  (config as any).registerUtility({
+    type: 'styleFieldDefinition',
+    name: 'backgroundColor',
+    method: () => definitions,
+  });
+
 const schema = ActionsSchema({ formData: {} });
 const fields = schema.fieldsets.flatMap((fieldset) => fieldset.fields);
 
@@ -48,6 +55,24 @@ describe('what the sidebar offers', () => {
     // Absent BY MECHANISM: the upstream registry carries no
     // `backgroundColor` style-field definition.
     expect(fields).not.toContain('backgroundColor');
+    expect(schema.properties).not.toHaveProperty('backgroundColor');
+  });
+
+  it('declares the background without choices where the host registers a palette', () => {
+    // The editor fills the choices, None first, from `block_style_fields`.
+    registerBackgrounds([{ name: 'primary', label: 'Primary' }]);
+    try {
+      const withPalette = ActionsSchema({ formData: {} });
+      expect(withPalette.properties.backgroundColor).toEqual({
+        title: 'Background',
+        styleField: true,
+      });
+      expect(withPalette.fieldsets.find((f) => f.id === 'styling')!.fields.at(-1)).toBe(
+        'backgroundColor',
+      );
+    } finally {
+      registerBackgrounds([]);
+    }
   });
 });
 
