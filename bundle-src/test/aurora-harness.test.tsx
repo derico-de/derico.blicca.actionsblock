@@ -84,7 +84,7 @@ describe('every field resolves to the widget it was designed for', () => {
     expect(typeof properties.category.widget).toBe('string');
   });
 
-  it('offers no backgroundColor field at all in Aurora', () => {
+  it('offers no theme field at all in Aurora', () => {
     const styling = ActionsSchema({ formData: {} }).fieldsets.find((f: any) => f.id === 'styling');
     expect(styling?.fields).toEqual(['blockWidth']);
   });

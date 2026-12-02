@@ -11,10 +11,10 @@ import { installUpstreamRegistry } from './upstream-registry';
 
 installUpstreamRegistry(config as any);
 
-const registerBackgrounds = (definitions: unknown[]) =>
+const registerThemes = (definitions: unknown[]) =>
   (config as any).registerUtility({
     type: 'styleFieldDefinition',
-    name: 'backgroundColor',
+    name: 'theme',
     method: () => definitions,
   });
 
@@ -51,27 +51,27 @@ describe('what the sidebar offers', () => {
     expect(schema.required).toEqual([]);
   });
 
-  it('offers no background where the host registers no palette', () => {
+  it('offers no theme where the host registers no palette', () => {
     // Absent BY MECHANISM: the upstream registry carries no
-    // `backgroundColor` style-field definition.
-    expect(fields).not.toContain('backgroundColor');
-    expect(schema.properties).not.toHaveProperty('backgroundColor');
+    // `theme` style-field definition.
+    expect(fields).not.toContain('theme');
+    expect(schema.properties).not.toHaveProperty('theme');
   });
 
-  it('declares the background without choices where the host registers a palette', () => {
+  it('declares the theme without choices where the host registers a palette', () => {
     // The editor fills the choices, None first, from `block_style_fields`.
-    registerBackgrounds([{ name: 'primary', label: 'Primary' }]);
+    registerThemes([{ name: 'primary', label: 'Primary' }]);
     try {
       const withPalette = ActionsSchema({ formData: {} });
-      expect(withPalette.properties.backgroundColor).toEqual({
-        title: 'Background',
+      expect(withPalette.properties.theme).toEqual({
+        title: 'Theme',
         styleField: true,
       });
       expect(withPalette.fieldsets.find((f) => f.id === 'styling')!.fields.at(-1)).toBe(
-        'backgroundColor',
+        'theme',
       );
     } finally {
-      registerBackgrounds([]);
+      registerThemes([]);
     }
   });
 });
@@ -81,15 +81,15 @@ describe('the index-keyed renderer invariant', () => {
     // BlockSettingsFormRenderer keys fields by array index and re-runs the
     // schema on every keystroke, so a field that appears or disappears from
     // the MIDDLE of a fieldset shifts the keys of every later field.
-    const withBackground = {
+    const withTheme = {
       ...schema,
       fieldsets: schema.fieldsets.map((fieldset) =>
         fieldset.id === 'styling'
-          ? { ...fieldset, fields: [...fieldset.fields, 'backgroundColor'] }
+          ? { ...fieldset, fields: [...fieldset.fields, 'theme'] }
           : fieldset,
       ),
     };
-    for (const fieldset of withBackground.fieldsets) {
+    for (const fieldset of withTheme.fieldsets) {
       const bare = schema.fieldsets.find((f) => f.id === fieldset.id)!;
       const conditional = fieldset.fields.filter((name) => !bare.fields.includes(name));
       expect(conditional.length).toBeLessThanOrEqual(1);
