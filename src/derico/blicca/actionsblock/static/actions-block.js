@@ -178,20 +178,20 @@ function ActionsIcon(props) {
   );
 }
 const ACTIONS_BLOCK_TYPE = "actions";
-const BACKGROUND_FIELD_NAME = "backgroundColor";
-function backgroundField(data) {
-  const definitions = getStyleFieldDefinitionsFromRegistry(BACKGROUND_FIELD_NAME, {
+const THEME_FIELD_NAME = "theme";
+function themeField(data) {
+  const definitions = getStyleFieldDefinitionsFromRegistry(THEME_FIELD_NAME, {
     data,
     blockType: ACTIONS_BLOCK_TYPE,
-    fieldName: BACKGROUND_FIELD_NAME
+    fieldName: THEME_FIELD_NAME
   });
   if (!definitions.length) return null;
-  return { title: "Background", styleField: true };
+  return { title: "Theme", styleField: true };
 }
 function ActionsSchema({
   formData = {}
 } = {}) {
-  const background = backgroundField(formData);
+  const theme = themeField(formData);
   return {
     title: "Actions",
     fieldsets: [
@@ -203,7 +203,7 @@ function ActionsSchema({
       {
         id: "styling",
         title: "Styling",
-        fields: ["blockWidth", ...background ? [BACKGROUND_FIELD_NAME] : []]
+        fields: ["blockWidth", ...theme ? [THEME_FIELD_NAME] : []]
       }
     ],
     properties: {
@@ -225,7 +225,7 @@ function ActionsSchema({
         default: "default",
         styleField: true
       },
-      ...background ? { [BACKGROUND_FIELD_NAME]: background } : {}
+      ...theme ? { [THEME_FIELD_NAME]: theme } : {}
     },
     required: []
   };
