@@ -28,7 +28,7 @@ frontend can use directly, see
 - **One markup, one stylesheet** for the public page, the editor canvas and
   an Aurora frontend.
 - **Themeable** through nine `--actions-*` CSS custom properties.
-- **Block width and background colour** come from the editor's regular block
+- **Block width and theme** come from the editor's regular block
   styling controls.
 
 ## Requirements
@@ -69,7 +69,7 @@ removes the block registration again.
    | Object buttons | Cut, Copy, Paste, Delete, Rename, URL Management |
 
 3. Optionally enter a heading.
-4. Pick a block width and, if the site offers a palette, a background colour.
+4. Pick a block width and, if the site offers themes, a theme.
 
 Without a category the block lists the site actions.
 
@@ -97,7 +97,7 @@ that holds nothing for the current user renders an empty block.
 - Each item gets an `actions-item-<id>` class named after the action's id
   (`sitemap`, `contact`, `folderContents`, ...), so a theme can style or hide
   a single action or attach an icon to it.
-- Block width and background classes are added by the host on a wrapper
+- Block width and theme classes are added by the host on a wrapper
   around this markup, as for every Plone block.
 
 Icons are not rendered. A theme that wants icons can key on the per-item class.
