@@ -17,6 +17,16 @@ block package for Aurora, `@derico/aurora-actions-block`, that an Aurora
 frontend can use directly, see
 [Using the block in Aurora](#using-the-block-in-aurora).
 
+## Screenshots
+
+Three blocks side by side, as a logged-in editor sees them:
+
+![The site actions, user actions and object actions as lists of links, each with a heading](https://raw.githubusercontent.com/derico-de/derico.blicca.actionsblock/main/docs/screenshots/actions.png)
+
+The block in the editor:
+
+![An actions block on the editor canvas and its category and heading in the sidebar](https://raw.githubusercontent.com/derico-de/derico.blicca.actionsblock/main/docs/screenshots/editor.png)
+
 ## Features
 
 - **Six categories**: the stock `portal_actions` categories every Plone site has.
